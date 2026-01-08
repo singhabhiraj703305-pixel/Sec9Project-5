@@ -1,0 +1,19 @@
+*{
+    background-color: rgb(235, 235, 229);
+}
+
+.head{
+    display: flex;
+    gap: 20px;
+    /* padding: 20px; */
+}
+Link{
+    width: 80px;
+    background-color: blue;
+}
+
+p{
+    background-color: blue;
+    color: aliceblue;
+    font-size: 30px;
+}
