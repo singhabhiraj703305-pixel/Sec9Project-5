@@ -1,10 +1,16 @@
-import { Link, useLocation } from "react-router-dom"
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom"
 import { useState } from "react"
 import "../components/styles.css"
 
 function Master() {
     const location = useLocation();
+    const navigate = useNavigate();
     const [message, setMessage] = useState("");
+
+
+    const handleBtnclick = () => {       
+            navigate("/home", { state: { course: message } });        
+    };
 
     return (
         <>
@@ -19,10 +25,15 @@ function Master() {
             <input
                 type="text"
                 placeholder="Enter Message"
-                style={{width:400,height:100,padding:50,color:"blue",backgroundColor:"yellow",fontSize:50}}
+                style={{ width: 400, height: 100, padding: 50, color: "blue", backgroundColor: "yellow", fontSize: 20 }}
                 value={message}
-                onChange={(e) => setMessage(e.target.value)}
+                onChange={(e) => {
+                    setMessage(e.target.value);
+                    localStorage.setItem("msg", e.target.value);
+                }}
+
             />
+            <button onClick={handleBtnclick} class="glass-btn">Go to home</button>
         </>
     )
 }

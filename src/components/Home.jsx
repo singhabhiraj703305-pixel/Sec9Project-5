@@ -1,8 +1,14 @@
-import { Link , useLocation } from "react-router-dom"
+import { Link, useLocation } from "react-router-dom"
+import { useState, useEffect } from "react";
 import "../components/styles.css"
 
 function Home() {
-     const location = useLocation();
+    const location = useLocation();
+    
+    useEffect(() => {
+        alert(localStorage.getItem("msg"));      
+    }, []);
+
     return (
         <>
             <div className="head">
@@ -13,7 +19,7 @@ function Home() {
                 <br></br>
                 <h1>This is home page</h1>
             </div>
-             <p>Message: {location.state?.course}</p>
+            <p>Message: {location.state?.course}</p>
         </>
     )
 }

@@ -23,4 +23,11 @@ Aim:
         onChange={(e) => setMessage(e.target.value)}
       />
 
+5) 
+
+1) value handling using localstorage 
+2) page onload using  useEffect
+3) Navigate using useNavigate and navigate() method
+4) On button event - navigate to another page with value 
+5) Fetch the value and display in the new page
       

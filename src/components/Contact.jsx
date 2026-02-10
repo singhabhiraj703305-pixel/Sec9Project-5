@@ -1,10 +1,14 @@
 import { Link , useLocation } from "react-router-dom";
 import "../components/contact.css";
 import profile from "../assets/profile.jpg";
+import { useState, useEffect } from "react";
 
 
 function Contact() {
      const location = useLocation();
+     useEffect(() => {
+             alert(localStorage.getItem("msg"));      
+         }, []);
     return (
         <>
             <div className="head">
